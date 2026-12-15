@@ -1,0 +1,187 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #111111;
+    color: #f2f2f2;
+    text-align: center;
+    margin: 0;
+    padding: 1rem;
+}
+
+header {
+    padding: 0.5rem;
+}
+
+h1 {
+    color: #7fb8ff;
+    letter-spacing: 0.05em;
+}
+
+h2,
+h3 {
+    color: #7fb8ff;
+}
+
+a {
+    color: #7fb8ff;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    background-color: #1b1b1b;
+    border: 1px solid #3a3a3a;
+    border-radius: 8px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+}
+
+main {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+form {
+    display: inline-block;
+    text-align: left;
+    background-color: #1b1b1b;
+    border: 1px solid #3a3a3a;
+    border-radius: 8px;
+    padding: 1.5rem;
+}
+
+form h3 {
+    text-align: center;
+    margin-top: 0;
+}
+
+label {
+    display: inline-block;
+    width: 150px;
+    color: #a0a0a0;
+}
+
+input,
+select {
+    background-color: #242424;
+    color: #f2f2f2;
+    border: 1px solid #3a3a3a;
+    border-radius: 4px;
+    padding: 0.4rem;
+    font-size: 1rem;
+    color-scheme: dark;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: #7fb8ff;
+}
+
+input[type="radio"] {
+    margin-left: 0.5rem;
+}
+
+button {
+    display: block;
+    margin: 0 auto;
+    background-color: #7fb8ff;
+    color: #111111;
+    border: none;
+    border-radius: 4px;
+    padding: 0.6rem 1.5rem;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #a8cfff;
+}
+
+table {
+    margin: 0 auto;
+    border-collapse: collapse;
+    width: 100%;
+}
+
+th,
+td {
+    border: 1px solid #3a3a3a;
+    padding: 0.5rem;
+}
+
+th {
+    background-color: #1b1b1b;
+    color: #7fb8ff;
+}
+
+img {
+    max-width: 100%;
+    border-radius: 6px;
+}
+
+footer {
+    font-size: 0.85rem;
+    color: #a0a0a0;
+    margin-top: 2rem;
+}
+
+footer img {
+    width: 100px;
+    box-shadow: none;
+}
+
+/* boxes shown side by side */
+.cards {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.card {
+    width: 250px;
+    padding: 1rem;
+    background-color: #1b1b1b;
+    border: 1px solid #3a3a3a;
+    border-radius: 8px;
+}
+
+/* money and alert colors */
+.positive {
+    color: #3ddc6b;
+}
+
+.negative {
+    color: #ff5a5a;
+}
+
+.warning {
+    color: #f5c04a;
+}
+
+.message {
+    color: #3ddc6b;
+    font-weight: bold;
+}
+
+/* small screens */
+@media (max-width: 600px) {
+    label {
+        display: block;
+        width: auto;
+        margin-bottom: 0.25rem;
+    }
+
+    form {
+        display: block;
+    }
+}

@@ -1,0 +1,38 @@
+<%- include("partials/header.ejs") %>
+<%- include("partials/nav.ejs") %>
+
+<main>
+
+    <form method="POST" action="/editExpense">
+        <h3>Edit Expense</h3>
+
+        <input type="hidden" name="expense_id" value="<%= expense.expense_id %>">
+
+        <label>Amount ($):</label>
+        <input type="number" name="amount" step="0.01" min="0" value="<%= expense.amount %>"><br><br>
+
+        <label>Category:</label>
+        <select name="category">
+            <% for (let category of categories) { %>
+                <option value="<%= category %>" <%= category == expense.category ? "selected" : "" %>><%= category %></option>
+            <% } %>
+        </select><br><br>
+
+        <label>Date:</label>
+        <input type="date" name="expense_date" value="<%= new Date(expense.expense_date).toISOString().slice(0, 10) %>"><br><br>
+
+        <label>Payment Method:</label>
+        <% for (let method of paymentMethods) { %>
+            <input type="radio" name="payment_method" value="<%= method %>" <%= method == expense.payment_method ? "checked" : "" %>> <%= method %>
+        <% } %>
+        <br><br>
+
+        <label>Description:</label>
+        <input type="text" name="description" value="<%= expense.description %>"><br><br>
+
+        <button>Save Changes</button>
+    </form>
+
+</main>
+
+<%- include("partials/footer.ejs") %>

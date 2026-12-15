@@ -1,0 +1,37 @@
+<%- include("partials/header.ejs") %>
+<%- include("partials/nav.ejs") %>
+
+<main>
+
+    <form method="POST" action="/addExpense">
+        <h3>Add Expense</h3>
+
+        <label>Amount ($):</label>
+        <input type="number" name="amount" step="0.01" min="0"><br><br>
+
+        <label>Category:</label>
+        <select name="category">
+            <option value="">Select One</option>
+            <% for (let category of categories) { %>
+                <option value="<%= category %>"><%= category %></option>
+            <% } %>
+        </select><br><br>
+
+        <label>Date:</label>
+        <input type="date" name="expense_date"><br><br>
+
+        <label>Payment Method:</label>
+        <% for (let method of paymentMethods) { %>
+            <input type="radio" name="payment_method" value="<%= method %>"> <%= method %>
+        <% } %>
+        <br><br>
+
+        <label>Description:</label>
+        <input type="text" name="description"><br><br>
+
+        <button>Add Expense</button>
+    </form>
+
+</main>
+
+<%- include("partials/footer.ejs") %>
