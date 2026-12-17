@@ -1,6 +1,28 @@
-<nav>
-    <a href="/">Home</a>
-    <a href="/addExpense">Add Expense</a>
-    <a href="/addBudget">Set Budget</a>
-    <a href="/editExpense">Edit Expense Placehold</a>
+<nav class="navbar">
+    <div class="nav-links">
+        <!-- <a href="/">Home</a> -->
+        <a href="/budgets">Budgets</a>
+        <a href="/addBudget">Set Budget</a>
+        <a href="/expenses">Expenses</a>
+        <a href="/addExpense">Add Expense</a>
+        <a href="/editExpense">Edit Expense</a>
+    </div>
+
+    <!-- Show info only when logged in -->
+    <div class="nav-actions">
+        <% if (currentUser) { %>
+
+            <span>Hello, <%= currentUser.name %></span>
+
+            <form action="/logout" method="POST">
+                <button type="submit" class="button secondary">Log out</button>
+            </form>
+            <% } else { %>
+                <!-- Show login and registration links when logged out -->
+                <a href="/login">Log in</a>
+                <a href="/register">Register</a>
+
+                <% } %>
+    </div>
+
 </nav>

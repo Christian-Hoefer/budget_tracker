@@ -183,6 +183,40 @@ app.post('/logout', (req, res) => {
     res.redirect('/login');
 });
 
+app.get('/expenses', requireAuth, async (req, res) => {
+    try {
+        const [expenses] = await pool.query(
+            `SELECT expense_id, amount, category, expense_date,
+                    payment_method, description
+             FROM expenses
+             WHERE user_id = ?
+             ORDER BY expense_date DESC, expense_id DESC`,
+            [res.locals.currentUser.user_id]
+        );
+        res.render('expenses', { expenses });
+    } catch (error) {
+        console.error('Expense lookup error:', error);
+        res.status(500).send('Unable to load expenses.');
+    }
+});
+
+app.get('/budgets', requireAuth, async (req, res) => {
+    try {
+        const [budgets] = await pool.query(
+            `SELECT budget_id, budget_month, budget_amount, alert_limit
+             FROM budgets
+             WHERE user_id = ?
+             ORDER BY budget_month DESC, budget_id DESC`,
+            [res.locals.currentUser.user_id]
+        );
+        res.render('budgets', { budgets });
+    } catch (error) {
+        console.error('Budget lookup error:', error);
+        res.status(500).send('Unable to load budgets.');
+    }
+});
+
+
 app.get('/addExpense', requireAuth, (req, res) => {
     res.render('addExpense', { categories, paymentMethods });
 });
