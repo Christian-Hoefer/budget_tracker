@@ -1,0 +1,26 @@
+<%- include("partials/header.ejs") %>
+    <%- include("partials/nav.ejs") %>
+
+        <main class="auth-card">
+            <p class="eyebrow">Personal Budget Tracker</p>
+            <h1>Welcome back</h1>
+            <p class="muted">Log in to manage your budgets and expenses.</p>
+
+            <% if (error) { %>
+                <div class="alert error">
+                    <%= error %>
+                </div>
+                <% } %>
+
+                    <form action="/login" method="POST" class="form-stack">
+                        <label for="email">Email</label>
+                        <input id="email" name="email" type="email" value="<%= email %>" required autocomplete="email">
+
+                        <label for="password">Password</label>
+                        <input id="password" name="password" type="password" required autocomplete="current-password">
+
+                        <button type="submit" class="button primary">Log in</button>
+                    </form>
+
+                    <p class="auth-footer">Don't have an account? <a href="/register">Create one</a></p>
+                    <%- include("partials/footer.ejs") %>

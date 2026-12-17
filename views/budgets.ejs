@@ -1,0 +1,44 @@
+<%- include("partials/header.ejs") %>
+    <%- include("partials/nav.ejs") %>
+        <main class="container page-content">
+            <div class="page-heading">
+                <div>
+                    <p class="eyebrow">Your limits</p>
+                    <h1>Budgets</h1>
+                </div>
+                <a class="button primary" href="/addBudget">Add budget</a>
+            </div>
+
+            <% if (budgets.length===0) { %>
+                <div class="empty-state">No budgets have been added yet.</div>
+                <% } else { %>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Month</th>
+                                    <th>Budget amount</th>
+                                    <th>Alert limit</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <% budgets.forEach(budget=> { %>
+                                    <tr>
+                                        <td>
+                                            <%= budget.budget_month.toISOString ?
+                                                budget.budget_month.toISOString().slice(0, 7) : budget.budget_month %>
+                                        </td>
+                                        <td>$<%= Number(budget.budget_amount).toFixed(2) %>
+                                        </td>
+                                        <td>$<%= Number(budget.alert_limit).toFixed(2) %>
+                                        </td>
+                                    </tr>
+                                    <% }) %>
+                            </tbody>
+                        </table>
+                    </div>
+                    <% } %>
+                        <p><a href="/">← Back to dashboard</a></p>
+        </main>
+
+        <%- include("partials/footer.ejs") %>
