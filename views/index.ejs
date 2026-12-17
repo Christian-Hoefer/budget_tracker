@@ -1,8 +1,29 @@
 <%- include("partials/header.ejs") %>
-<%- include("partials/nav.ejs") %>
+    <%- include("partials/nav.ejs") %>
 
-<main>
 
-</main>
+        <main class="container">
+            <section class="hero">
+                <p class="eyebrow">Dashboard</p>
+                <h1>Keep your money organized.</h1>
+                <p class="muted">You are signed in as <%= currentUser.email %>.</p>
+            </section>
 
-<%- include("partials/footer.ejs") %>
+            <section class="dashboard-grid">
+                <a class="dashboard-card" href="/addExpense">
+                    <h2>Add an expense</h2>
+                    <p>Record a purchase and keep your spending history current.</p>
+                </a>
+                <a class="dashboard-card" href="/editExpense">
+                    <h2>Edit an expense</h2>
+                    <p>Update an existing expense using a pre-filled form.</p>
+                </a>
+                <a class="dashboard-card" href="/addBudget">
+                    <h2>Create a budget</h2>
+                    <p>Set a monthly spending limit and alert threshold.</p>
+                </a>
+            </section>
+
+        </main>
+
+        <%- include("partials/footer.ejs") %>
