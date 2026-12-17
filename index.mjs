@@ -11,10 +11,10 @@ app.use(express.urlencoded({extended:true}));
 
 //setting up database connection pool
 const pool = mysql.createPool({
-    host: "your_hostname",
-    user: "your_username",
-    password: "your_password",
-    database: "your_database",
+    host: "cwe1u6tjijexv3r6.cbetxkdyhwsb.us-east-1.rds.amazonaws.com",
+    user: "oirujbne1wou0wa7",
+    password: "t9vmlxuhpoax4uc9",
+    database: "py09dh66m4bh1z9g",
     connectionLimit: 10,
     waitForConnections: true
 });
@@ -49,6 +49,8 @@ app.get('/addBudget', (req, res) => {
     res.render("addBudget");
 });
 
+
+//dbTest
 app.get("/dbTest", async(req, res) => {
    try {
         const [rows] = await pool.query("SELECT CURDATE()");
@@ -57,7 +59,9 @@ app.get("/dbTest", async(req, res) => {
         console.error("Database error:", err);
         res.status(500).send("Database error");
     }
-});//dbTest
+});
+
+
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, ()=>{
