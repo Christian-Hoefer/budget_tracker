@@ -302,20 +302,88 @@ app.get('/addExpense', requireAuth, (req, res) => {
     res.render('addExpense', { categories, paymentMethods });
 });
 
-app.get('/editExpense', requireAuth, (req, res) => {
-    const expense = {
-        expense_id: req.query.expense_id,
-        amount: 42.50,
-        category: 'Food',
-        expense_date: '2026-12-10',
-        payment_method: 'Card',
-        description: 'Groceries'
-    };
-    res.render('editExpense', { expense, categories, paymentMethods });
+// added edit expense loads real expense
+app.get('/editExpense', requireAuth, async (req, res) => {
+    try {
+        const [rows] = await pool.query(
+            'SELECT expense_id, amount, category, expense_date, payment_method, description FROM expenses WHERE expense_id = ? AND user_id = ?',
+            [req.query.expense_id, res.locals.currentUser.user_id]
+        );
+        if (rows.length === 0) return res.redirect('/expenses');
+        res.render('editExpense', { expense: rows[0], categories, paymentMethods });
+    } catch (error) {
+        console.error('Edit expense lookup error:', error);
+        res.status(500).send('Unable to load expense.');
+    }
 });
 
 app.get('/addBudget', requireAuth, (req, res) => {
     res.render('addBudget');
+});
+
+// added add expense saves to database
+app.post('/addExpense', requireAuth, async (req, res) => {
+    const amount = Number(req.body.amount);
+    const category = clean(req.body.category);
+    const expenseDate = clean(req.body.expense_date);
+    const paymentMethod = clean(req.body.payment_method);
+    const description = clean(req.body.description);
+    if (!amount || amount <= 0 || !categories.includes(category) || !expenseDate || !paymentMethods.includes(paymentMethod) || !description) {
+        return res.status(400).send('Please complete every expense field correctly.');
+    }
+    try {
+        await pool.query(
+            'INSERT INTO expenses (user_id, amount, category, expense_date, payment_method, description) VALUES (?, ?, ?, ?, ?, ?)',
+            [res.locals.currentUser.user_id, amount, category, expenseDate, paymentMethod, description]
+        );
+        res.redirect('/expenses');
+    } catch (error) {
+        console.error('Add expense error:', error);
+        res.status(500).send('Unable to add expense.');
+    }
+});
+
+// added edit expense updates database
+app.post('/editExpense', requireAuth, async (req, res) => {
+    const expenseId = Number(req.body.expense_id);
+    const amount = Number(req.body.amount);
+    const category = clean(req.body.category);
+    const expenseDate = clean(req.body.expense_date);
+    const paymentMethod = clean(req.body.payment_method);
+    const description = clean(req.body.description);
+    if (!expenseId || !amount || amount <= 0 || !categories.includes(category) || !expenseDate || !paymentMethods.includes(paymentMethod) || !description) {
+        return res.status(400).send('Please complete every expense field correctly.');
+    }
+    try {
+        await pool.query(
+            'UPDATE expenses SET amount = ?, category = ?, expense_date = ?, payment_method = ?, description = ? WHERE expense_id = ? AND user_id = ?',
+            [amount, category, expenseDate, paymentMethod, description, expenseId, res.locals.currentUser.user_id]
+        );
+        res.redirect('/expenses');
+    } catch (error) {
+        console.error('Edit expense error:', error);
+        res.status(500).send('Unable to update expense.');
+    }
+});
+
+// added add budget saves to database
+app.post('/addBudget', requireAuth, async (req, res) => {
+    const month = clean(req.body.month);
+    const budgetAmount = Number(req.body.budget_amount);
+    const alertLimit = Number(req.body.alert_limit) || 0;
+    if (!month || !budgetAmount || budgetAmount <= 0) {
+        return res.status(400).send('Please complete every budget field correctly.');
+    }
+    try {
+        await pool.query(
+            'INSERT INTO budgets (user_id, budget_month, budget_amount, alert_limit) VALUES (?, ?, ?, ?)',
+            [res.locals.currentUser.user_id, month + '-01', budgetAmount, alertLimit]
+        );
+        res.redirect('/budgets');
+    } catch (error) {
+        console.error('Add budget error:', error);
+        res.status(500).send('Unable to add budget.');
+    }
 });
 
 app.get('/dbTest', requireAuth, async (req, res) => {
