@@ -185,3 +185,209 @@ footer img {
         display: block;
     }
 }
+ 
+ 
+/* =========================================================
+   ✏️ NEW: Dashboard styles (paste everything below this line
+   at the end of public/css/styles.css)
+   ========================================================= */
+ 
+.muted {
+    color: #a0a0a0;
+}
+ 
+.eyebrow {
+    margin: 0;
+    color: #a0a0a0;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+ 
+.dashboard {
+    text-align: left;
+}
+ 
+.dash-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+ 
+.dash-header h1 {
+    margin: 0.25rem 0 0;
+}
+ 
+.user-badge {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: 2px solid #7fb8ff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: #7fb8ff;
+    flex-shrink: 0;
+}
+ 
+.summary-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+ 
+.summary-card,
+.panel {
+    background-color: #1b1b1b;
+    border: 1px solid #3a3a3a;
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+}
+ 
+.summary-card .label {
+    margin: 0;
+    color: #a0a0a0;
+    font-size: 0.9rem;
+}
+ 
+.summary-card .amount {
+    margin: 0.4rem 0;
+    font-size: 1.8rem;
+    font-weight: bold;
+}
+ 
+.summary-card .sub {
+    margin: 0;
+    color: #a0a0a0;
+    font-size: 0.85rem;
+}
+ 
+.panel {
+    margin-bottom: 1rem;
+}
+ 
+.panel h2 {
+    margin-top: 0;
+    font-size: 1.1rem;
+}
+ 
+/* progress bar */
+.progress-heading {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+}
+ 
+.progress {
+    position: relative;
+    height: 14px;
+    background-color: #242424;
+    border-radius: 999px;
+    overflow: hidden;
+}
+ 
+.progress-fill {
+    height: 100%;
+    border-radius: 999px;
+}
+ 
+.progress-marker {
+    position: absolute;
+    top: 0;
+    width: 2px;
+    height: 100%;
+    background-color: #f2f2f2;
+    opacity: 0.6;
+}
+ 
+.fill-ok    { background-color: #3ddc6b; }
+.fill-alert { background-color: #f5c04a; }
+.fill-over  { background-color: #ff5a5a; }
+.status-ok    { color: #3ddc6b; }
+.status-alert { color: #f5c04a; }
+.status-over  { color: #ff5a5a; }
+ 
+/* category breakdown + recent expenses */
+.dash-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+ 
+.category-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+ 
+.category-list li {
+    margin-bottom: 0.75rem;
+}
+ 
+.category-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.25rem;
+}
+ 
+.mini-bar {
+    height: 6px;
+    background-color: #242424;
+    border-radius: 999px;
+}
+ 
+.mini-bar div {
+    height: 100%;
+    background-color: #7fb8ff;
+    border-radius: 999px;
+}
+ 
+.recent-table td {
+    border: none;
+    border-bottom: 1px solid #2a2a2a;
+    padding: 0.45rem 0.25rem;
+}
+ 
+.panel-link {
+    margin-bottom: 0;
+    text-align: right;
+}
+ 
+/* bottom row of buttons */
+.quick-actions {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    margin-top: 0.5rem;
+}
+ 
+.action-button {
+    display: block;
+    text-align: center;
+    padding: 0.9rem;
+    border: 1px solid #3a3a3a;
+    border-radius: 10px;
+    background-color: #1b1b1b;
+    color: #f2f2f2;
+}
+ 
+.action-button:hover {
+    border-color: #7fb8ff;
+    color: #7fb8ff;
+    text-decoration: none;
+}
+ 
+@media (max-width: 700px) {
+    .summary-cards,
+    .dash-columns {
+        grid-template-columns: 1fr;
+    }
+ 
+    .quick-actions {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

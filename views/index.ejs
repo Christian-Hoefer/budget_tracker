@@ -1,35 +1,127 @@
 <%- include("partials/header.ejs") %>
     <%- include("partials/nav.ejs") %>
 
+        <%#
+        %>
 
-        <main class="container">
-            <section class="hero">
-                <p class="eyebrow">Dashboard</p>
-                <h1>Keep your money organized.</h1>
-                <p class="muted">You are signed in as <%= currentUser.email %>.</p>
+        <main class="container dashboard">
+
+            <!-- ===== Header row: title on the left, user badge on the right (like the mockup) ===== -->
+            <section class="dash-header">
+                <div>
+                    <p class="eyebrow">Dashboard · <%= monthLabel %></p>
+                    <h1>Welcome back, <%= currentUser.name %></h1>
+                </div>
+                <div class="user-badge" title="<%= currentUser.email %>">
+                    <%= currentUser.name.charAt(0).toUpperCase() %>
+                </div>
             </section>
 
-            <section class="dashboard-grid">
-                <a class="dashboard-card" href="/expenses">
-                    <h2>View Expenses</h2>
-                    <p>View purchases and your spending history.</p>
-                </a>
-                <a class="dashboard-card" href="/addExpense">
-                    <h2>Add an Expense</h2>
-                    <p>Record a purchase and keep your spending history current.</p>
-                </a>
-                <a class="dashboard-card" href="/editExpense">
-                    <h2>Edit an Expense</h2>
-                    <p>Update an existing expense using a pre-filled form.</p>
-                </a>
-                <a class="dashboard-card" href="/budgets">
-                    <h2>View Budgets</h2>
-                    <p>View your current budgets.</p>
-                </a>
-                <a class="dashboard-card" href="/addBudget">
-                    <h2>Create a Budget</h2>
-                    <p>Set a monthly spending limit and alert threshold.</p>
-                </a>
+            <!--Summary cards: Budget / Spent / Remaining-->
+            <section class="summary-cards">
+                <div class="summary-card">
+                    <p class="label">Monthly budget</p>
+                    <% if (summary.hasBudget) { %>
+                        <p class="amount">$<%= summary.budgetAmount.toFixed(2) %></p>
+                        <p class="sub">Alert at $<%= summary.alertLimit.toFixed(2) %></p>
+                    <% } else { %>
+                        <p class="amount muted">—</p>
+                        <p class="sub"><a href="/addBudget">Set a budget</a></p>
+                    <% } %>
+                </div>
+
+                <div class="summary-card">
+                    <p class="label">Spent this month</p>
+                    <p class="amount negative">-$<%= summary.spent.toFixed(2) %></p>
+                    <p class="sub"><%= summary.expenseCount %> expense<%= summary.expenseCount === 1 ? '' : 's' %></p>
+                </div>
+
+                <div class="summary-card">
+                    <p class="label">Remaining</p>
+                    <% if (summary.hasBudget) { %>
+                        <p class="amount <%= summary.remaining >= 0 ? 'positive' : 'negative' %>">
+                            <%= summary.remaining >= 0 ? '' : '-' %>$<%= Math.abs(summary.remaining).toFixed(2) %>
+                        </p>
+                        <p class="sub"><%= summary.remaining >= 0 ? 'left to spend' : 'over budget' %></p>
+                    <% } else { %>
+                        <p class="amount muted">—</p>
+                        <p class="sub">No budget set</p>
+                    <% } %>
+                </div>
+            </section>
+
+            <!--Progress bar showing budget usage-->
+            <% if (summary.hasBudget) { %>
+                <section class="panel">
+                    <div class="progress-heading">
+                        <span>Budget used</span>
+                        <span class="status-<%= summary.status %>">
+                            <%= summary.percentUsed %>%
+                            <% if (summary.status === 'over') { %> · Over budget
+                            <% } else if (summary.status === 'alert') { %> · Alert limit reached
+                            <% } else { %> · On track<% } %>
+                        </span>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-fill fill-<%= summary.status %>"
+                             <%- `style="width: ${Math.min(summary.percentUsed, 100)}%"` %>></div>
+                        <%# Marker showing where the alert limit sits on the bar %>
+                        <div class="progress-marker" title="Alert limit"
+                             <%- `style="left: ${summary.alertPercent}%"` %>></div>
+                    </div>
+                </section>
+            <% } %>
+
+            <!--Two columns: spending by category + recent expenses-->
+            <section class="dash-columns">
+                <div class="panel">
+                    <h2>Spending by category</h2>
+                    <% if (byCategory.length === 0) { %>
+                        <p class="muted">No expenses this month yet.</p>
+                    <% } else { %>
+                        <ul class="category-list">
+                            <% byCategory.forEach(row => { %>
+                                <li>
+                                    <div class="category-row">
+                                        <span><%= row.category %></span>
+                                        <span>$<%= row.total.toFixed(2) %></span>
+                                    </div>
+                                    <div class="mini-bar">
+                                        <div <%- `style="width: ${row.share}%"` %>></div>
+                                    </div>
+                                </li>
+                            <% }) %>
+                        </ul>
+                    <% } %>
+                </div>
+
+                <div class="panel">
+                    <h2>Recent expenses</h2>
+                    <% if (recentExpenses.length === 0) { %>
+                        <p class="muted">Nothing recorded yet.</p>
+                    <% } else { %>
+                        <table class="recent-table">
+                            <tbody>
+                                <% recentExpenses.forEach(e => { %>
+                                    <tr>
+                                        <td class="negative">-$<%= Number(e.amount).toFixed(2) %></td>
+                                        <td><%= e.description || '—' %></td>
+                                        <td class="muted"><%= e.category %></td>
+                                    </tr>
+                                <% }) %>
+                            </tbody>
+                        </table>
+                    <% } %>
+                    <p class="panel-link"><a href="/expenses">View all expenses →</a></p>
+                </div>
+            </section>
+
+            <!--Quick action buttons (the bottom row in the mockup)-->
+            <section class="quick-actions">
+                <a class="action-button" href="/expenses">History</a>
+                <a class="action-button" href="/addExpense">Add expense</a>
+                <a class="action-button" href="/budgets">Budgets</a>
+                <a class="action-button" href="/addBudget">Set budget</a>
             </section>
 
         </main>

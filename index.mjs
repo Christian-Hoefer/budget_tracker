@@ -11,11 +11,21 @@ app.use(express.urlencoded({ extended: true }));
 if (isProduction) app.set('trust proxy', 1);
 
 //setting up database connection pool
+/*
 const pool = mysql.createPool({
     host: "cwe1u6tjijexv3r6.cbetxkdyhwsb.us-east-1.rds.amazonaws.com",
     user: "oirujbne1wou0wa7",
     password: "t9vmlxuhpoax4uc9",
     database: "py09dh66m4bh1z9g",
+    connectionLimit: 10,
+    waitForConnections: true
+});*/
+
+const pool = mysql.createPool({
+    host: "w1h4cr5sb73o944p.cbetxkdyhwsb.us-east-1.rds.amazonaws.com",
+    user: "qa4drou6zncpzmbe",
+    password: "rmkixar34tnnpwr2",
+    database: "tbu7r8d4p4ziehc8",
     connectionLimit: 10,
     waitForConnections: true
 });
@@ -72,9 +82,89 @@ function clean(value) {
     return String(value || '').trim();
 }
 
-app.get('/', (req, res) => {
-    if (!res.locals.currentUser) return res.redirect('/login');
-    res.render('index');
+app.get('/', requireAuth, async (req, res) => {
+    const userId = res.locals.currentUser.user_id;
+
+    // First day of the current month, e.g. "2026-12-01"
+    const now = new Date();
+    const monthStart = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-01`;
+    const monthLabel = now.toLocaleString('en-US', { month: 'long', year: 'numeric' });
+
+    try {
+        // This month's budget (budget_month is stored as the 1st of the month)
+        const [budgetRows] = await pool.query(
+            `SELECT budget_amount, alert_limit
+             FROM budgets
+             WHERE user_id = ? AND budget_month = ?`,
+            [userId, monthStart]
+        );
+
+        // Total spent this month + how many expenses
+        const [[totals]] = await pool.query(
+            `SELECT COALESCE(SUM(amount), 0) AS spent, COUNT(*) AS count
+             FROM expenses
+             WHERE user_id = ?
+               AND expense_date >= ?
+               AND expense_date < ? + INTERVAL 1 MONTH`,
+            [userId, monthStart, monthStart]
+        );
+
+        // Spending per category this month
+        const [categoryRows] = await pool.query(
+            `SELECT category, SUM(amount) AS total
+             FROM expenses
+             WHERE user_id = ?
+               AND expense_date >= ?
+               AND expense_date < ? + INTERVAL 1 MONTH
+             GROUP BY category
+             ORDER BY total DESC`,
+            [userId, monthStart, monthStart]
+        );
+
+        // 5 most recent expenses (any month)
+        const [recentExpenses] = await pool.query(
+            `SELECT amount, category, description, expense_date
+             FROM expenses
+             WHERE user_id = ?
+             ORDER BY expense_date DESC, expense_id DESC
+             LIMIT 5`,
+            [userId]
+        );
+
+        // mysql2 returns DECIMAL/SUM values as strings, so convert to numbers
+        const spent = Number(totals.spent);
+        const budget = budgetRows[0];
+        const budgetAmount = budget ? Number(budget.budget_amount) : 0;
+        const alertLimit = budget ? Number(budget.alert_limit) : 0;
+
+        let status = 'ok';
+        if (budget && spent > budgetAmount) status = 'over';
+        else if (budget && spent >= alertLimit) status = 'alert';
+
+        const summary = {
+            hasBudget: Boolean(budget),
+            budgetAmount,
+            alertLimit,
+            spent,
+            expenseCount: Number(totals.count),
+            remaining: budgetAmount - spent,
+            percentUsed: budget ? Math.round((spent / budgetAmount) * 100) : 0,
+            alertPercent: budget ? Math.min(Math.round((alertLimit / budgetAmount) * 100), 100) : 0,
+            status
+        };
+
+        // Each category's share of this month's spending (for the small bars)
+        const byCategory = categoryRows.map(row => ({
+            category: row.category,
+            total: Number(row.total),
+            share: spent > 0 ? Math.round((Number(row.total) / spent) * 100) : 0
+        }));
+
+        res.render('index', { monthLabel, summary, byCategory, recentExpenses });
+    } catch (error) {
+        console.error('Dashboard error:', error);
+        res.status(500).send('Unable to load dashboard.');
+    }
 });
 
 app.get('/login', (req, res) => {
