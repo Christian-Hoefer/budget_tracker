@@ -29,7 +29,7 @@ getCurrencyRate();
 if (expenseForm) {
   let categorySelect = document.querySelector("#category");
   let savedCategory = localStorage.getItem("lastCategory");
-  if (savedCategory) {
+  if (savedCategory && categorySelect.value === "") {
     categorySelect.value = savedCategory;
   }
   categorySelect.addEventListener("change", function() {
