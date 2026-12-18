@@ -3,22 +3,24 @@
 
 <main>
 
-    <form method="POST" action="/addExpense">
+    <form id="expenseForm" method="POST" action="/addExpense">
         <h3>Add Expense</h3>
 
-        <label>Amount ($):</label>
-        <input type="number" name="amount" step="0.01" min="0"><br><br>
+        <p id="formError" class="error"></p>
 
-        <label>Category:</label>
-        <select name="category">
+        <label for="amount">Amount ($):</label>
+        <input type="number" id="amount" name="amount" step="0.01" min="0"><br><br>
+
+        <label for="category">Category:</label>
+        <select id="category" name="category">
             <option value="">Select One</option>
             <% for (let category of categories) { %>
                 <option value="<%= category %>"><%= category %></option>
             <% } %>
         </select><br><br>
 
-        <label>Date:</label>
-        <input type="date" name="expense_date"><br><br>
+        <label for="expenseDate">Date:</label>
+        <input type="date" id="expenseDate" name="expense_date"><br><br>
 
         <label>Payment Method:</label>
         <% for (let method of paymentMethods) { %>
@@ -26,8 +28,8 @@
         <% } %>
         <br><br>
 
-        <label>Description:</label>
-        <input type="text" name="description"><br><br>
+        <label for="description">Description:</label>
+        <input type="text" id="description" name="description"><br><br>
 
         <button>Add Expense</button>
     </form>

@@ -3,17 +3,19 @@
 
 <main>
 
-    <form method="POST" action="/addBudget">
+    <form id="budgetForm" method="POST" action="/addBudget">
         <h3>Set Monthly Budget</h3>
 
-        <label>Month:</label>
-        <input type="month" name="month"><br><br>
+        <p id="formError" class="error"></p>
 
-        <label>Budget Amount ($):</label>
-        <input type="number" name="budget_amount" step="0.01" min="0"><br><br>
+        <label for="budgetMonth">Month:</label>
+        <input type="month" id="budgetMonth" name="month"><br><br>
 
-        <label>Alert Limit ($):</label>
-        <input type="number" name="alert_limit" step="0.01" min="0"><br><br>
+        <label for="budgetAmount">Budget Amount ($):</label>
+        <input type="number" id="budgetAmount" name="budget_amount" step="0.01" min="0"><br><br>
+
+        <label for="alertLimit">Alert Limit ($):</label>
+        <input type="number" id="alertLimit" name="alert_limit" step="0.01" min="0"><br><br>
 
         <button>Save Budget</button>
     </form>

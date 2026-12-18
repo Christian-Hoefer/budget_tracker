@@ -1,3 +1,5 @@
+/* basic elements */
+
 body {
     font-family: Arial, sans-serif;
     background-color: #111111;
@@ -30,23 +32,68 @@ a:hover {
     text-decoration: underline;
 }
 
-nav {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 1rem;
-    background-color: #1b1b1b;
-    border: 1px solid #3a3a3a;
-    border-radius: 8px;
-    padding: 1rem;
-    margin-bottom: 1rem;
+header h1 a:hover {
+    text-decoration: none;
 }
 
 main {
     max-width: 900px;
     margin: 0 auto;
 }
+
+img {
+    max-width: 100%;
+    border-radius: 6px;
+}
+
+/* navigation bar */
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    background-color: #1b1b1b;
+    border: 1px solid #3a3a3a;
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.nav-links,
+.nav-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+}
+
+.nav-actions {
+    gap: 0.75rem;
+}
+
+nav a {
+    display: inline-block;
+    white-space: nowrap;
+    padding: 0.4rem 0.75rem;
+    border-radius: 4px;
+}
+
+nav a:hover {
+    background-color: #242424;
+    text-decoration: none;
+}
+
+/* log out form in the nav */
+nav form {
+    display: flex;
+    background-color: transparent;
+    border: none;
+    padding: 0;
+}
+
+/* forms */
 
 form {
     display: inline-block;
@@ -89,12 +136,35 @@ input[type="radio"] {
     margin-left: 0.5rem;
 }
 
-button {
+/* label on top, input underneath (login / register) */
+.form-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    background-color: transparent;
+    border: none;
+    padding: 0;
+}
+
+.form-stack label {
+    width: auto;
+    margin-top: 0.5rem;
+}
+
+.form-stack button {
+    margin-top: 1rem;
+    width: 100%;
+}
+
+/* buttons */
+
+button,
+.button {
     display: block;
     margin: 0 auto;
     background-color: #7fb8ff;
     color: #111111;
-    border: none;
+    border: 1px solid #7fb8ff;
     border-radius: 4px;
     padding: 0.6rem 1.5rem;
     font-size: 1rem;
@@ -102,8 +172,310 @@ button {
     cursor: pointer;
 }
 
-button:hover {
+/* links styled as buttons */
+a.button {
+    display: inline-block;
+    margin: 0;
+}
+
+button:hover,
+.button:hover {
     background-color: #a8cfff;
+    text-decoration: none;
+}
+
+.secondary {
+    background-color: transparent;
+    color: #f2f2f2;
+    border-color: #f2f2f2;
+}
+
+.secondary:hover {
+    background-color: #242424;
+}
+
+nav button,
+nav .button {
+    padding: 0.4rem 1rem;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.eyebrow {
+    margin: 0;
+    color: #a0a0a0;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.muted {
+    color: #a0a0a0;
+}
+
+/* title on the left, button on the right */
+.page-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    text-align: left;
+    margin-bottom: 1.5rem;
+}
+
+.page-heading h1 {
+    margin: 0.25rem 0 0;
+}
+
+/* boxes shown side by side */
+.cards {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.card {
+    width: 250px;
+    padding: 1.25rem;
+    text-align: left;
+    background-color: #1b1b1b;
+    border: 1px solid #3a3a3a;
+    border-radius: 8px;
+}
+
+.card h3 {
+    margin-top: 0;
+}
+
+/* login / register box */
+.auth-card {
+    max-width: 400px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background-color: #1b1b1b;
+    border: 1px solid #3a3a3a;
+    border-radius: 8px;
+    text-align: left;
+}
+
+.auth-card h1 {
+    margin: 0.5rem 0;
+}
+
+.auth-footer {
+    margin-top: 1.5rem;
+    text-align: center;
+    color: #a0a0a0;
+}
+
+/* dashboard */
+
+.dashboard {
+    text-align: left;
+}
+
+/* title on the left, user circle on the right */
+.dash-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.dash-header h1 {
+    margin: 0.25rem 0 0;
+}
+
+.user-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 56px;
+    height: 56px;
+    border: 2px solid #7fb8ff;
+    border-radius: 50%;
+    color: #7fb8ff;
+    font-size: 1.4rem;
+    font-weight: bold;
+}
+
+/* budget / spent / remaining boxes */
+.summary-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.summary-card,
+.panel {
+    background-color: #1b1b1b;
+    border: 1px solid #3a3a3a;
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+}
+
+.summary-card .label {
+    margin: 0;
+    color: #a0a0a0;
+    font-size: 0.9rem;
+}
+
+.summary-card .amount {
+    margin: 0.4rem 0;
+    font-size: 1.8rem;
+    font-weight: bold;
+}
+
+.summary-card .sub {
+    margin: 0;
+    color: #a0a0a0;
+    font-size: 0.85rem;
+}
+
+.panel {
+    margin-bottom: 1rem;
+}
+
+.panel h2 {
+    margin-top: 0;
+    font-size: 1.1rem;
+}
+
+/* budget progress bar */
+.progress-heading {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.progress {
+    position: relative;
+    height: 14px;
+    background-color: #242424;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    border-radius: 999px;
+}
+
+/* line showing where the alert limit is */
+.progress-marker {
+    position: absolute;
+    top: 0;
+    width: 2px;
+    height: 100%;
+    background-color: #f2f2f2;
+    opacity: 0.6;
+}
+
+/* green = on track, yellow = alert, red = over budget */
+.fill-ok { background-color: #3ddc6b; }
+.fill-alert { background-color: #f5c04a; }
+.fill-over { background-color: #ff5a5a; }
+.status-ok { color: #3ddc6b; }
+.status-alert { color: #f5c04a; }
+.status-over { color: #ff5a5a; }
+
+/* two columns side by side */
+.dash-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.dash-columns .panel {
+    margin-bottom: 0;
+}
+
+.panel p:last-child {
+    margin-bottom: 0;
+}
+
+/* spending by category */
+.category-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.category-list li {
+    margin-bottom: 0.75rem;
+}
+
+.category-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.25rem;
+}
+
+.mini-bar {
+    height: 6px;
+    background-color: #242424;
+    border-radius: 999px;
+}
+
+.mini-bar div {
+    height: 100%;
+    background-color: #7fb8ff;
+    border-radius: 999px;
+}
+
+/* recent expenses list */
+.recent-table td {
+    border: none;
+    border-bottom: 1px solid #2a2a2a;
+    padding: 0.45rem 0.25rem;
+}
+
+.panel-link {
+    margin-bottom: 0;
+    text-align: right;
+}
+
+/* row of buttons at the bottom */
+.quick-actions {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    margin-top: 0.5rem;
+}
+
+.action-button {
+    display: block;
+    text-align: center;
+    padding: 0.9rem;
+    background-color: #1b1b1b;
+    border: 1px solid #3a3a3a;
+    border-radius: 10px;
+    color: #f2f2f2;
+}
+
+.action-button:hover {
+    border-color: #7fb8ff;
+    color: #7fb8ff;
+    text-decoration: none;
+}
+
+/* tables */
+
+.table-wrap {
+    overflow-x: auto;
+    margin-bottom: 1.5rem;
 }
 
 table {
@@ -115,7 +487,8 @@ table {
 th,
 td {
     border: 1px solid #3a3a3a;
-    padding: 0.5rem;
+    padding: 0.6rem;
+    text-align: left;
 }
 
 th {
@@ -123,39 +496,42 @@ th {
     color: #7fb8ff;
 }
 
-img {
-    max-width: 100%;
-    border-radius: 6px;
-}
-
-footer {
-    font-size: 0.85rem;
-    color: #a0a0a0;
-    margin-top: 2rem;
-}
-
-footer img {
-    width: 100px;
-    box-shadow: none;
-}
-
-/* boxes shown side by side */
-.cards {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 1rem;
-}
-
-.card {
-    width: 250px;
-    padding: 1rem;
+tbody tr:hover {
     background-color: #1b1b1b;
-    border: 1px solid #3a3a3a;
-    border-radius: 8px;
 }
 
-/* money and alert colors */
+.empty-state {
+    padding: 2rem;
+    margin-bottom: 1.5rem;
+    border: 1px dashed #3a3a3a;
+    border-radius: 8px;
+    color: #a0a0a0;
+}
+
+/* messages and colors */
+
+.alert {
+    padding: 0.75rem 1rem;
+    margin: 1rem 0;
+    border: 1px solid;
+    border-radius: 4px;
+}
+
+.error {
+    color: #ff5a5a;
+    border-color: #ff5a5a;
+}
+
+/* form error message (hidden until there's text) */
+#formError {
+    text-align: center;
+    margin-top: 0;
+}
+
+#formError:empty {
+    display: none;
+}
+
 .positive {
     color: #3ddc6b;
 }
@@ -173,220 +549,27 @@ footer img {
     font-weight: bold;
 }
 
-/* small screens */
-@media (max-width: 600px) {
-    label {
-        display: block;
-        width: auto;
-        margin-bottom: 0.25rem;
-    }
+/* footer */
 
-    form {
-        display: block;
-    }
-}
- 
- 
-/* =========================================================
-   ✏️ NEW: Dashboard styles (paste everything below this line
-   at the end of public/css/styles.css)
-   ========================================================= */
- 
-.muted {
-    color: #a0a0a0;
-}
- 
-.eyebrow {
-    margin: 0;
-    color: #a0a0a0;
-    font-size: 0.8rem;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-}
- 
-.dashboard {
-    text-align: left;
-}
- 
-.dash-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 1.5rem;
-}
- 
-.dash-header h1 {
-    margin: 0.25rem 0 0;
-}
- 
-.user-badge {
-    width: 56px;
-    height: 56px;
-    border-radius: 50%;
-    border: 2px solid #7fb8ff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.4rem;
-    font-weight: bold;
-    color: #7fb8ff;
-    flex-shrink: 0;
-}
- 
-.summary-cards {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1rem;
-    margin-bottom: 1rem;
-}
- 
-.summary-card,
-.panel {
-    background-color: #1b1b1b;
-    border: 1px solid #3a3a3a;
-    border-radius: 12px;
-    padding: 1rem 1.25rem;
-}
- 
-.summary-card .label {
-    margin: 0;
-    color: #a0a0a0;
-    font-size: 0.9rem;
-}
- 
-.summary-card .amount {
-    margin: 0.4rem 0;
-    font-size: 1.8rem;
-    font-weight: bold;
-}
- 
-.summary-card .sub {
-    margin: 0;
-    color: #a0a0a0;
+footer {
     font-size: 0.85rem;
+    color: #a0a0a0;
+    margin-top: 2rem;
 }
- 
-.panel {
-    margin-bottom: 1rem;
+
+footer img {
+    width: 100px;
+    box-shadow: none;
 }
- 
-.panel h2 {
-    margin-top: 0;
-    font-size: 1.1rem;
-}
- 
-/* progress bar */
-.progress-heading {
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 0.5rem;
-}
- 
-.progress {
-    position: relative;
-    height: 14px;
-    background-color: #242424;
-    border-radius: 999px;
-    overflow: hidden;
-}
- 
-.progress-fill {
-    height: 100%;
-    border-radius: 999px;
-}
- 
-.progress-marker {
-    position: absolute;
-    top: 0;
-    width: 2px;
-    height: 100%;
-    background-color: #f2f2f2;
-    opacity: 0.6;
-}
- 
-.fill-ok    { background-color: #3ddc6b; }
-.fill-alert { background-color: #f5c04a; }
-.fill-over  { background-color: #ff5a5a; }
-.status-ok    { color: #3ddc6b; }
-.status-alert { color: #f5c04a; }
-.status-over  { color: #ff5a5a; }
- 
-/* category breakdown + recent expenses */
-.dash-columns {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1rem;
-}
- 
-.category-list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-}
- 
-.category-list li {
-    margin-bottom: 0.75rem;
-}
- 
-.category-row {
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 0.25rem;
-}
- 
-.mini-bar {
-    height: 6px;
-    background-color: #242424;
-    border-radius: 999px;
-}
- 
-.mini-bar div {
-    height: 100%;
-    background-color: #7fb8ff;
-    border-radius: 999px;
-}
- 
-.recent-table td {
-    border: none;
-    border-bottom: 1px solid #2a2a2a;
-    padding: 0.45rem 0.25rem;
-}
- 
-.panel-link {
-    margin-bottom: 0;
-    text-align: right;
-}
- 
-/* bottom row of buttons */
-.quick-actions {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1rem;
-    margin-top: 0.5rem;
-}
- 
-.action-button {
-    display: block;
-    text-align: center;
-    padding: 0.9rem;
-    border: 1px solid #3a3a3a;
-    border-radius: 10px;
-    background-color: #1b1b1b;
-    color: #f2f2f2;
-}
- 
-.action-button:hover {
-    border-color: #7fb8ff;
-    color: #7fb8ff;
-    text-decoration: none;
-}
- 
+
+/* medium screens */
+
 @media (max-width: 700px) {
     .summary-cards,
     .dash-columns {
         grid-template-columns: 1fr;
     }
- 
+
     .quick-actions {
         grid-template-columns: repeat(2, 1fr);
     }

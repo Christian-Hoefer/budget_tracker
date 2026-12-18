@@ -11,21 +11,12 @@ app.use(express.urlencoded({ extended: true }));
 if (isProduction) app.set('trust proxy', 1);
 
 //setting up database connection pool
-/*
+
 const pool = mysql.createPool({
     host: "cwe1u6tjijexv3r6.cbetxkdyhwsb.us-east-1.rds.amazonaws.com",
     user: "oirujbne1wou0wa7",
     password: "t9vmlxuhpoax4uc9",
     database: "py09dh66m4bh1z9g",
-    connectionLimit: 10,
-    waitForConnections: true
-});*/
-
-const pool = mysql.createPool({
-    host: "w1h4cr5sb73o944p.cbetxkdyhwsb.us-east-1.rds.amazonaws.com",
-    user: "qa4drou6zncpzmbe",
-    password: "rmkixar34tnnpwr2",
-    database: "tbu7r8d4p4ziehc8",
     connectionLimit: 10,
     waitForConnections: true
 });
