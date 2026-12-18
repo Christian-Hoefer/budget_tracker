@@ -3,37 +3,63 @@
 
 <main>
 
-    <form id="expenseForm" method="POST" action="/editExpense">
-        <h3>Edit Expense</h3>
+    <% if (expenses.length === 0) { %>
 
-        <p id="formError" class="error"></p>
+        <div class="empty-state">No expenses to edit yet. <a href="/addExpense">Add one</a></div>
 
-        <input type="hidden" name="expense_id" value="<%= expense.expense_id %>">
+    <% } else { %>
 
-        <label for="amount">Amount ($):</label>
-        <input type="number" id="amount" name="amount" step="0.01" min="0" value="<%= expense.amount %>"><br><br>
+        <!-- pick which expense to edit -->
+        <form id="pickExpense" method="GET" action="/editExpense">
+            <label for="expenseId">Choose an expense:</label>
+            <select id="expenseId" name="expense_id">
+                <option value="">Select One</option>
+                <% for (let e of expenses) { %>
+                    <option value="<%= e.expense_id %>" <%= expense && e.expense_id == expense.expense_id ? "selected" : "" %>>
+                        <%= new Date(e.expense_date).toISOString().slice(0, 10) %> - <%= e.category %> - $<%= Number(e.amount).toFixed(2) %> <%= e.description ? "(" + e.description + ")" : "" %>
+                    </option>
+                <% } %>
+            </select>
+            <button>Load</button>
+        </form>
 
-        <label for="category">Category:</label>
-        <select id="category" name="category">
-            <% for (let category of categories) { %>
-                <option value="<%= category %>" <%= category == expense.category ? "selected" : "" %>><%= category %></option>
+    <% } %>
+
+    <% if (expense) { %>
+
+        <form id="expenseForm" method="POST" action="/editExpense">
+            <h3>Edit Expense</h3>
+
+            <p id="formError" class="error"></p>
+
+            <input type="hidden" name="expense_id" value="<%= expense.expense_id %>">
+
+            <label for="amount">Amount ($):</label>
+            <input type="number" id="amount" name="amount" step="0.01" min="0" value="<%= expense.amount %>"><br><br>
+
+            <label for="category">Category:</label>
+            <select id="category" name="category">
+                <% for (let category of categories) { %>
+                    <option value="<%= category %>" <%= category == expense.category ? "selected" : "" %>><%= category %></option>
+                <% } %>
+            </select><br><br>
+
+            <label for="expenseDate">Date:</label>
+            <input type="date" id="expenseDate" name="expense_date" value="<%= new Date(expense.expense_date).toISOString().slice(0, 10) %>"><br><br>
+
+            <label>Payment Method:</label>
+            <% for (let method of paymentMethods) { %>
+                <input type="radio" name="payment_method" value="<%= method %>" <%= method == expense.payment_method ? "checked" : "" %>> <%= method %>
             <% } %>
-        </select><br><br>
+            <br><br>
 
-        <label for="expenseDate">Date:</label>
-        <input type="date" id="expenseDate" name="expense_date" value="<%= new Date(expense.expense_date).toISOString().slice(0, 10) %>"><br><br>
+            <label for="description">Description:</label>
+            <input type="text" id="description" name="description" value="<%= expense.description %>"><br><br>
 
-        <label>Payment Method:</label>
-        <% for (let method of paymentMethods) { %>
-            <input type="radio" name="payment_method" value="<%= method %>" <%= method == expense.payment_method ? "checked" : "" %>> <%= method %>
-        <% } %>
-        <br><br>
+            <button>Save Changes</button>
+        </form>
 
-        <label for="description">Description:</label>
-        <input type="text" id="description" name="description" value="<%= expense.description %>"><br><br>
-
-        <button>Save Changes</button>
-    </form>
+    <% } %>
 
 </main>
 

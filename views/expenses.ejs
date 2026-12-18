@@ -23,6 +23,7 @@
                                     <th>Description</th>
                                     <th>Payment</th>
                                     <th>Amount</th>
+                                    <th></th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -44,6 +45,7 @@
                                         </td>
                                         <td>$<%= Number(expense.amount).toFixed(2) %>
                                         </td>
+                                        <td><a href="/editExpense?expense_id=<%= expense.expense_id %>">Edit</a></td>
                                     </tr>
                                     <% }) %>
                             </tbody>

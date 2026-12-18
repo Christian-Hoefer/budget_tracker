@@ -104,6 +104,31 @@ form {
     padding: 1.5rem;
 }
 
+/* "choose an expense" form above the edit form */
+#pickExpense {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    width: fit-content;
+    max-width: 100%;
+    box-sizing: border-box;
+    margin: 0 auto 1rem;
+}
+
+#pickExpense select {
+    max-width: 100%;
+}
+
+#pickExpense label {
+    width: auto;
+}
+
+#pickExpense button {
+    margin: 0;
+    padding: 0.4rem 1rem;
+}
+
 form h3 {
     text-align: center;
     margin-top: 0;
