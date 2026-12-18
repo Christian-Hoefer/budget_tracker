@@ -304,13 +304,25 @@ app.get('/addExpense', requireAuth, (req, res) => {
 
 // added edit expense loads real expense
 app.get('/editExpense', requireAuth, async (req, res) => {
+    const userId = res.locals.currentUser.user_id;
     try {
-        const [rows] = await pool.query(
-            'SELECT expense_id, amount, category, expense_date, payment_method, description FROM expenses WHERE expense_id = ? AND user_id = ?',
-            [req.query.expense_id, res.locals.currentUser.user_id]
+        // all of the user's expenses for the "choose an expense" dropdown
+        const [expenses] = await pool.query(
+            'SELECT expense_id, amount, category, expense_date, description FROM expenses WHERE user_id = ? ORDER BY expense_date DESC, expense_id DESC',
+            [userId]
         );
-        if (rows.length === 0) return res.redirect('/expenses');
-        res.render('editExpense', { expense: rows[0], categories, paymentMethods });
+
+        // the expense being edited (none until one is picked)
+        let expense = null;
+        if (req.query.expense_id) {
+            const [rows] = await pool.query(
+                'SELECT expense_id, amount, category, expense_date, payment_method, description FROM expenses WHERE expense_id = ? AND user_id = ?',
+                [req.query.expense_id, userId]
+            );
+            expense = rows[0] || null;
+        }
+
+        res.render('editExpense', { expenses, expense, categories, paymentMethods });
     } catch (error) {
         console.error('Edit expense lookup error:', error);
         res.status(500).send('Unable to load expense.');
